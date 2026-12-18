@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+// Pertemuan 5: penomoran pembayaran (nomor order memakai order_sequences dari modul 3).
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('number_sequences', function (Blueprint $table) {
+            $table->id();
+            $table->string('type', 20);
+            $table->foreignId('branch_id')->constrained('branches');
+            $table->date('seq_date');
+            $table->unsignedInteger('last_number')->default(0);
+            $table->timestamps();
+
+            $table->unique(['type', 'branch_id', 'seq_date'], 'uq_number_sequence');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('number_sequences');
+    }
+};
